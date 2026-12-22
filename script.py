@@ -14,10 +14,10 @@ SESSION = os.environ["TG_SESSION"]
 KEYWORD = "ВПИСКИ"
 SENT_FILE = "sent.json"
 
-MAX_CHATS_PER_RUN = 40         # максимум 24 чата за запуск
-BATCH_SIZE = 12                 # по 6 чатов в блоке
-MIN_DELAY = 5                  # 5 секунд
-MAX_DELAY = 20                 # 20 секунд
+MAX_CHATS_PER_RUN = 30         # максимум 30 чатов за запуск (3 блока по 10)
+BATCH_SIZE = 10                # по 10 чатов в блоке
+MIN_DELAY = 5                  # 5 секунд между чатами
+MAX_DELAY = 20                 # 20 секунд между чатами
 BIG_PAUSE_MIN = 300            # 5 минут между блоками
 BIG_PAUSE_MAX = 600            # 10 минут между блоками
 
@@ -101,7 +101,7 @@ async def main():
 
         for i, chat in enumerate(target_chats):
             try:
-                # Большая пауза каждые 6 чатов, кроме первого
+                # Большая пауза каждые 10 чатов, кроме первого
                 if i > 0 and i % BATCH_SIZE == 0:
                     big_pause = random.randint(BIG_PAUSE_MIN, BIG_PAUSE_MAX)
                     print(f"⏸ Большая пауза {big_pause} сек (после {i} чатов)...", flush=True)
