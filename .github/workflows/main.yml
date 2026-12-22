@@ -2,10 +2,10 @@ name: Telegram Mailing
 
 on:
   schedule:
-    # 3 запуска в день в разное время (UTC). Алматы = UTC+5
     - cron: '17 6 * * *'
     - cron: '43 11 * * *'
     - cron: '08 19 * * *'
+  push:
   workflow_dispatch:
 
 jobs:
