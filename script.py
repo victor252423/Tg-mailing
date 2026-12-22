@@ -14,8 +14,8 @@ SESSION = os.environ["TG_SESSION"]
 KEYWORD = "ВПИСКИ"
 SENT_FILE = "sent.json"
 
-MAX_CHATS_PER_RUN = 24         # максимум 24 чата за запуск
-BATCH_SIZE = 6                 # по 6 чатов в блоке
+MAX_CHATS_PER_RUN = 40         # максимум 24 чата за запуск
+BATCH_SIZE = 12                 # по 6 чатов в блоке
 MIN_DELAY = 5                  # 5 секунд
 MAX_DELAY = 20                 # 20 секунд
 BIG_PAUSE_MIN = 300            # 5 минут между блоками
