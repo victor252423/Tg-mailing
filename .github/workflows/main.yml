@@ -2,11 +2,25 @@ name: Telegram Mailing
 
 on:
   schedule:
+    # 6 запусков в день по МСК (UTC+3)
+    # 09:17 МСК = 06:17 UTC
     - cron: '17 6 * * *'
-    - cron: '43 11 * * *'
-    - cron: '08 19 * * *'
+    # 12:43 МСК = 09:43 UTC
+    - cron: '43 9 * * *'
+    # 15:17 МСК = 12:17 UTC
+    - cron: '17 12 * * *'
+    # 18:43 МСК = 15:43 UTC
+    - cron: '43 15 * * *'
+    # 21:17 МСК = 18:17 UTC
+    - cron: '17 18 * * *'
+    # 00:43 МСК = 21:43 UTC
+    - cron: '43 21 * * *'
   push:
   workflow_dispatch:
+
+concurrency:
+  group: telegram-mailing
+  cancel-in-progress: true
 
 jobs:
   send:
