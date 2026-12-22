@@ -1,0 +1,29 @@
+name: Telegram Mailing
+
+on:
+  schedule:
+    # Запуск каждый день в 09:00 UTC (примерно 14:00 по Алматы)
+    - cron: '0 9 * * *'
+  workflow_dispatch:  # + кнопка ручного запуска
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Run script
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TARGET_CHATS: ${{ secrets.TARGET_CHATS }}
+        run: python script.py
