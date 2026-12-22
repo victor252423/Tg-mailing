@@ -2,28 +2,36 @@ name: Telegram Mailing
 
 on:
   schedule:
-    # Запуск каждый день в 09:00 UTC (примерно 14:00 по Алматы)
-    - cron: '0 9 * * *'
-  workflow_dispatch:  # + кнопка ручного запуска
+    # 3 запуска в день в разное время (UTC). Алматы = UTC+5
+    - cron: '17 6 * * *'
+    - cron: '43 11 * * *'
+    - cron: '08 19 * * *'
+  workflow_dispatch:
 
 jobs:
   send:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install deps
-        run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt
 
       - name: Run script
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION: ${{ secrets.TG_SESSION }}
-          TARGET_CHATS: ${{ secrets.TARGET_CHATS }}
         run: python script.py
+
+      - name: Save sent.json
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add sent.json || true
+          git commit -m "update sent" || true
+          git push || true
