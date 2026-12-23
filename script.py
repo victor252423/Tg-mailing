@@ -11,7 +11,18 @@ API_ID = int(os.environ["TG_API_ID"])
 API_HASH = os.environ["TG_API_HASH"]
 SESSION = os.environ["TG_SESSION"]
 
-KEYWORD = "ВПИСКИ"
+# Ключевые слова для поиска чатов
+KEYWORDS = [
+    "ВПИСК", "ВПИСКА", "ВПИСКИ",
+    "СПБ", "МСК",
+    "СЕКС",
+    "ЗНАКОМСТВА", "ЗНАКОМСТВО",
+    "VPISKA", "VPISKI",
+    "SEX", "DATING",
+    "ПИТЕР", "МОСКВА",
+    "СНЯТЬ", "СНЯЛ",
+]
+
 SENT_FILE = "sent.json"
 
 MAX_CHATS_PER_RUN = 30
@@ -138,6 +149,12 @@ def save_sent(data):
     with open(SENT_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
+def is_target_chat(name: str) -> bool:
+    if not name:
+        return False
+    upper = name.upper()
+    return any(kw.upper() in upper for kw in KEYWORDS)
+
 async def main():
     async with TelegramClient(StringSession(SESSION), API_ID, API_HASH) as client:
         me = await client.get_me()
@@ -148,10 +165,10 @@ async def main():
         target_chats = []
         async for dialog in client.iter_dialogs():
             if dialog.is_group or dialog.is_channel:
-                if KEYWORD in (dialog.name or "").upper():
+                if is_target_chat(dialog.name or ""):
                     target_chats.append(dialog)
 
-        print(f"Найдено чатов с '{KEYWORD}': {len(target_chats)}", flush=True)
+        print(f"Найдено чатов по ключевым словам: {len(target_chats)}", flush=True)
 
         target_chats.sort(key=lambda d: sent.get(str(d.id), 0))
         target_chats = target_chats[:MAX_CHATS_PER_RUN]
